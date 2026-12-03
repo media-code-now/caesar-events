@@ -80,9 +80,20 @@ html{scroll-padding-top:112px}
 .ce-menu a[aria-current]{color:#E4D5BC}
 .ce-menu a.ce-menu-cta{justify-content:center;margin-top:8px;background:#A7906E;color:#04171A;font-size:14px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
 .ce-menu a.ce-menu-cta:hover{background:#A7906E;color:#04171A;filter:brightness(1.06)}
+.ce-head .ce-nav a{white-space:nowrap}
+@media (min-width:1181px) and (max-width:1600px){.ce-head a[aria-label^="Quote list"] span.ce-side{display:none}}
+@media (min-width:1181px) and (max-width:1380px){.ce-head a[aria-label^="Quote list"]~a.ce-side{display:none !important}}
+@media (max-width:1380px){
+.ce-head{gap:16px !important;padding-left:24px !important;padding-right:24px !important}
+.ce-head .ce-nav{gap:16px !important;font-size:14px !important}
+.ce-head img{height:60px}
+}
+@media (max-width:1180px){
+.ce-head .ce-side{display:none !important}
+.ce-burger{display:inline-flex}
+}
 @media (max-width:860px){
 html{scroll-padding-top:92px}
-.ce-burger{display:inline-flex}
 .ce-head{gap:12px !important;padding:14px 16px !important}
 .ce-head img{height:56px !important}
 .ce-head.is-stuck{padding-top:10px !important;padding-bottom:10px !important}
@@ -122,7 +133,7 @@ btn.addEventListener('click',function(){set(!head.classList.contains('is-open'))
 menu.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('click',function(e){if(!head.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&head.classList.contains('is-open')){set(false);btn.focus()}});
-window.matchMedia('(min-width:861px)').addEventListener('change',function(e){if(e.matches)set(false)});
+window.matchMedia('(min-width:1181px)').addEventListener('change',function(e){if(e.matches)set(false)});
 });
 </script>
 <!-- @end -->
@@ -138,10 +149,11 @@ window.matchMedia('(min-width:861px)').addEventListener('change',function(e){if(
 <!-- @include nav-left -->
 <nav class="ce-nav ce-side" aria-label="Primary" style="display: flex; gap: 28px; align-items: center; font-size: 15px; font-weight: 600; letter-spacing: .2px">
 <a href="index.html" data-nav="index">Home</a>
-<a href="about.html" data-nav="about">About</a>
 <a href="rentals.html" data-nav="rentals" aria-current="page" style="color: #E4D5BC">Rentals</a>
 <a href="linens.html" data-nav="linens">Linens</a>
-<a href="index.html#locations" data-nav="locations">Locations</a>
+<a href="rentals.html#china" data-nav="tableware">Tableware</a>
+<a href="index.html#custom" data-nav="fabrication">Fabrication</a>
+<a href="rentals.html#lounge" data-nav="lounge">Lounge</a>
 </nav>
 <!-- @end -->
 <a href="index.html" aria-label="Caesar Events USA — home" style="display: flex; justify-content: center">
@@ -149,8 +161,9 @@ window.matchMedia('(min-width:861px)').addEventListener('change',function(e){if(
 </a>
 <!-- @include nav-right -->
 <div class="ce-nav" style="display: flex; gap: 18px; align-items: center; justify-content: flex-end; font-size: 15px; font-weight: 600">
+<a class="ce-side" href="index.html#locations" data-nav="locations">Locations</a>
+<a class="ce-side" href="about.html" data-nav="about">About</a>
 <a class="ce-side" href="gallery.html" data-nav="gallery">Gallery</a>
-<a class="ce-side" href="blog.html" data-nav="blog">Blog</a>
 <a class="ce-side" href="contact.html" data-nav="contact">Contact</a>
 <a href="quote.html" class="ce-pill" aria-label="Quote list, 0 items" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.55); color: #ffffff; padding: 10px 16px 10px 14px; border-radius: 999px; min-height: 44px; box-sizing: border-box">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
@@ -531,7 +544,8 @@ window.matchMedia('(min-width:861px)').addEventListener('change',function(e){if(
     });
   });
   search.addEventListener('input',apply);
-  var hb=document.querySelector('[data-cat-btn="'+decodeURIComponent(location.hash.slice(1))+'"]'); if(hb) hb.click();
+  function fromHash(){var hb=document.querySelector('[data-cat-btn="'+decodeURIComponent(location.hash.slice(1))+'"]'); if(hb) hb.click();}
+  window.addEventListener('hashchange',fromHash); fromHash();
   var list=document.querySelector('.ce-cat-list'), prev=document.querySelector('.ce-cat-prev'), next=document.querySelector('.ce-cat-next');
   function arrows(){prev.hidden=list.scrollLeft<4; next.hidden=list.scrollLeft+list.clientWidth>=list.scrollWidth-4;}
   list.addEventListener('scroll',arrows,{passive:true}); window.addEventListener('resize',arrows); arrows();
