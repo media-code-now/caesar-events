@@ -511,6 +511,14 @@ window.matchMedia('(min-width:1181px)').addEventListener('change',function(e){if
 </div>
 <script>
 
+const quoteParams = new URLSearchParams(window.location.search);
+const requestedProduct = quoteParams.get('product')?.trim();
+const requestedQuantity = Number(quoteParams.get('quantity'));
+if (requestedProduct && Number.isSafeInteger(requestedQuantity) && requestedQuantity > 0) {
+  document.getElementById('q-msg').defaultValue =
+    `I'd like a quote for ${requestedQuantity} × ${requestedProduct}.`;
+}
+
 document.querySelectorAll('button[data-dir]').forEach(function(b){
   b.addEventListener('click',function(){
     var row=b.closest('section').querySelector('[data-row]');

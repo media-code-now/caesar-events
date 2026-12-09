@@ -14,6 +14,7 @@ conventions.
 | `index.html` | Home — hero, value strip, categories, locations |
 | `about.html` | Company story, team, recent work |
 | `rentals.html` | Rental catalogue with filtering and quote list |
+| `product.html` | Product detail template featuring the Black Pedestal Dining Table |
 | `linens.html` | Linen collection with filtering and quote list |
 | `gallery.html` | Portfolio grid with category filters and lightbox |
 | `blog.html` | Article listing with category filters |
